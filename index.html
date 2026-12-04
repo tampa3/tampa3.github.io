@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pending Delete Domains: How Expired Domains Drop</title>
+<meta name="description" content="How an expired domain moves through grace, redemption and pending delete before it drops, how to read its status codes, and where to see today's pending-delete names.">
+<link rel="canonical" href="https://tampa3.github.io/">
+<style>
+  body { margin: 0; font: 17px/1.6 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #222; background: #fafafa; }
+  main { max-width: 720px; margin: 0 auto; padding: 40px 20px 60px; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 21px; margin: 32px 0 8px; }
+  p.lede { color: #555; margin-top: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #ddd; vertical-align: top; }
+  th { background: #f0f0f0; }
+  code { background: #eee; padding: 1px 5px; border-radius: 4px; font-size: 14px; }
+  a { color: #0067c1; }
+  footer { margin-top: 40px; font-size: 14px; color: #666; }
+</style>
+</head>
+<body>
+<main>
+<h1>Pending Delete Domains: How Expired Domains Drop</h1>
+<p class="lede">A short reference for anyone waiting on a domain name to become available again.</p>
+
+<h2>The stages after expiry</h2>
+<table>
+  <tr><th>Stage</th><th>How long</th><th>What can happen</th></tr>
+  <tr><td>Auto-renew grace</td><td>Up to 45 days</td><td>The owner can renew at the normal price. Length depends on the registrar.</td></tr>
+  <tr><td>Redemption</td><td>About 30 days</td><td>Only the previous owner can restore the name, and a restore fee applies.</td></tr>
+  <tr><td>Pending delete</td><td>5 days</td><td>No one can renew or restore it. The registry will delete it.</td></tr>
+  <tr><td>Drop</td><td>One moment</td><td>The name is deleted and anyone can register it, first come, first served.</td></tr>
+</table>
+
+<h2>When names drop</h2>
+<p>For .com and .net, Verisign deletes each day's names together in one morning batch, around 12:00 UTC. Many other registries release each name on its own, five days after it entered pending delete, so those names drop around the clock.</p>
+
+<h2>Reading a domain's status</h2>
+<p>An RDAP or WHOIS lookup shows status codes that tell you exactly where a name is:</p>
+<ul>
+  <li><code>autoRenewPeriod</code>: recently expired and renewed for now; the owner may still let it go.</li>
+  <li><code>redemptionPeriod</code>: deleted by the registrar; only the previous owner can restore it.</li>
+  <li><code>pendingDelete</code>: on a fixed path to being deleted within about five days.</li>
+  <li><code>serverHold</code>: taken off the internet by the registry.</li>
+</ul>
+
+<h2>See today's list</h2>
+<p><a href="https://pendingdelete.net/">PendingDelete.net</a> lists the domains in pending delete each day, with the drop date for each one, for .com, .net and hundreds of other extensions. It also runs a public <a href="https://pendingdelete.net/mcp-server">MCP server</a> so AI assistants can search the same data.</p>
+
+<h2>More notes</h2>
+<ul>
+  <li><a href="https://pendingdeletedomains.blogspot.com/2026/12/what-happens-after-domain-expires-80.html">What happens after a domain expires: the 80-day timeline</a></li>
+  <li><a href="https://pendingdeletenotes.wordpress.com/2026/12/04/whois-vs-rdap-how-to-check-a-domains-real-status/">WHOIS vs RDAP: how to check a domain's real status</a></li>
+  <li><a href="https://pendingdeletenotes.tumblr.com/post/835057041895784448/why-com-domains-all-drop-at-once-and-other">Why .com domains all drop at once</a></li>
+  <li><a href="https://sites.google.com/view/domaindropglossary/home">Domain drop glossary</a></li>
+  <li><a href="https://github.com/tampa3/pendingdelete-mcp">pendingdelete-mcp on GitHub</a></li>
+</ul>
+
+<footer>Maintained by <a href="https://github.com/tampa3">tampa3</a>.</footer>
+</main>
+</body>
+</html>
